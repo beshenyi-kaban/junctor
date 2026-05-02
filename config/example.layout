@@ -1,0 +1,48 @@
+# Example: small two-track station with a crossover and three routes.
+#
+# Layout sketch:
+#
+#   SG_W1 -->[ TC_1 ]--[ P_01 ]--[ TC_2 ]--[ P_02 ]--[ TC_3 ]--> SG_E1
+#                          \                  /
+#                           [ TC_2b - crossover via reverse ]
+#   SG_W2 -->[ TC_4 ]------/                  \-------[ TC_5 ]--> SG_E2
+
+TC : TC_1 : 250.0
+TC : TC_2 : 180.0
+TC : TC_2b : 60.0
+TC : TC_3 : 250.0
+TC : TC_4 : 250.0
+TC : TC_5 : 250.0
+PT : P_01 : 35.0
+PT : P_02 : 35.0
+
+SG : SG_W1
+SG : SG_W2
+SG : SG_E1
+SG : SG_E2
+
+# Main westbound through-route, both points normal
+RT : R_W1_E1 : SG_W1 : SG_E1
+RE : R_W1_E1 : TC_1
+RE : R_W1_E1 : P_01
+RE : R_W1_E1 : TC_2
+RE : R_W1_E1 : P_02
+RE : R_W1_E1 : TC_3
+RP : R_W1_E1 : P_01 : N
+RP : R_W1_E1 : P_02 : N
+
+# Crossover route W1 -> E2, both points reverse
+RT : R_W1_E2 : SG_W1 : SG_E2
+RE : R_W1_E2 : TC_1
+RE : R_W1_E2 : P_01
+RE : R_W1_E2 : TC_2b
+RE : R_W1_E2 : P_02
+RE : R_W1_E2 : TC_5
+RP : R_W1_E2 : P_01 : R
+RP : R_W1_E2 : P_02 : R
+
+# Parallel route W2 -> E2, no points (uses the bypass)
+RT : R_W2_E2 : SG_W2 : SG_E2
+RE : R_W2_E2 : TC_4
+RE : R_W2_E2 : TC_5
+RF : R_W2_E2 : P_02 : N
